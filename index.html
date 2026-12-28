@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8263f">
+<title>Dilimin Ucunda</title>
+<meta name="claude:search" content="Tek telefonla, arkadaş grubunda oynanan Türkçe şarkı söyleme kart oyunu. Kartta bir şarkının adı ve sanatçısı çıkar; nakaratı ilk hatırlayan kendi renkli butonuna basar ve süre dolana kadar söyler. 90\'lar, 2000\'ler, karışık ve tek kelime desteleri, kart kapma ve 60 saniyelik hızlı tur modları var. Kırmızı zeminde plak ve büyük kartlar görünür. Nakarat tarzı parti oyunu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e8263f;--deep:#a80f2a;--ink:#23070d;--sun:#ffd02e;--paper:#fff6ea;--mint:#8ff0cf;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--red)}
+body{margin:0;background:var(--red);color:var(--paper);font:500 16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:900;line-height:1.05}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;border:0}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#app{max-width:520px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scr{min-height:100dvh;display:flex;flex-direction:column;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px calc(env(safe-area-inset-bottom,0px) + 18px)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;font-weight:700}
+.ic{width:44px;height:44px;border-radius:50%;background:var(--deep);display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.big{width:100%;min-height:60px;border-radius:18px;background:var(--sun);color:var(--ink);font-weight:900;font-size:20px;box-shadow:0 5px 0 #c08a00;padding:10px 16px}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 #c08a00}
+.big.alt{background:var(--paper);box-shadow:0 5px 0 #d3b79a}
+.big.dark{background:var(--deep);color:var(--paper);box-shadow:0 5px 0 #750519}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.panel{background:var(--paper);color:var(--ink);border-radius:22px;padding:16px}
+.panel h2{font-size:19px;margin-bottom:10px}
+
+/* Plak */
+.disc{position:relative;width:min(100%,50dvh,400px);min-width:220px;aspect-ratio:1;margin:auto}
+.disc>svg{position:absolute;inset:0;width:100%;height:100%}
+.disc .vinyl{animation:spin 6s linear infinite}
+.disc.still .vinyl{animation-play-state:paused}
+@keyframes spin{to{transform:rotate(360deg)}}
+.label{position:absolute;inset:19%;border-radius:50%;background:var(--sun);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6%;box-shadow:inset 0 0 0 5px #fff6}
+.label b{font-weight:900;line-height:1;white-space:nowrap;animation:pop .25s ease-out}
+.label small{font-size:14px;font-weight:700;margin-top:8px;line-height:1.2}
+@keyframes pop{from{transform:scale(.5)}}
+.kart{width:min(100%,380px);margin:0 auto}
+.kart>svg{display:block;width:82%;margin:0 auto -34px}
+.kart g{transform-origin:100px 100px;animation:spin 6s linear infinite}
+.yuz{position:relative;background:var(--paper);color:var(--ink);border-radius:24px;min-height:min(250px,34dvh);padding:16px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 0 var(--deep);overflow:hidden;animation:deal .28s ease-out}
+.kart.gold .yuz{background:var(--sun)}.kart.steal .yuz{background:var(--mint)}
+.yuz>span{background:var(--ink);color:var(--paper);border-radius:9px;padding:3px 12px;font-weight:700;font-size:15px}
+.yuz b{font-weight:900;line-height:1.05;text-wrap:balance}
+.yuz em{font-style:normal;font-weight:700;font-size:18px}
+.yuz strong{font-size:15px}
+.sure{position:absolute;inset:auto 0 0;height:16px;background:var(--ink)}.sure i{display:block;height:100%}
+@keyframes deal{from{transform:translateY(40px) rotate(4deg);opacity:0}}
+</style>
+
+<style>
+/* Giriş */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;margin:-4px -16px 0;padding:0 16px}
+.hero .disc{width:min(74vw,290px);margin:0 auto -8px}
+.hero .label b{font-size:clamp(25px,8vw,33px);white-space:normal}
+.hero h1{font-size:clamp(38px,11.5vw,52px);letter-spacing:-.02em;margin-top:18px}
+.hero p{font-size:17px;max-width:21em;margin-top:8px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modes button{background:#fff;border-radius:16px;padding:12px;text-align:left;box-shadow:inset 0 0 0 2px #ecd9c4;line-height:1.3;font-size:14px}
+.modes b{display:block;font-size:17px;font-weight:900;margin-bottom:3px}
+.modes .on{background:var(--ink);color:var(--paper);box-shadow:none}
+.pl{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pl i{width:28px;height:44px;border-radius:9px;flex:none}
+.pl input{flex:1;height:44px;border:0;border-radius:12px;padding:0 14px;background:#fff;box-shadow:inset 0 0 0 2px #ecd9c4;font-weight:700;-webkit-user-select:text;user-select:text}
+.pl button,.add{height:44px;border-radius:12px;background:#f5e4d1;font-weight:700}
+.pl button{width:44px;font-size:22px;flex:none}.add{width:100%}
+.opt{display:grid;gap:12px}
+.opt>div>span{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 0 auto;min-height:44px;padding:6px 12px;border-radius:12px;background:#f5e4d1;font-weight:700;font-size:15px}
+.seg .on{background:var(--red);color:#fff}
+summary{font-weight:900;font-size:19px;cursor:pointer;min-height:28px}
+ol{margin:10px 0 0;padding-left:20px}li{margin-bottom:7px}
+</style>
+
+<style>
+/* Oyun */
+.play{height:100dvh;min-height:560px}
+.stage{flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;min-height:0}
+.say{font-size:22px;font-weight:900;line-height:1.15;min-height:2.3em;display:grid;place-items:center}
+.say small{display:block;font-size:15px;font-weight:500;margin-top:4px}
+.buzz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.buzz button{min-height:78px;border-radius:22px;color:var(--ink);font-weight:900;font-size:18px;padding:8px;box-shadow:0 6px 0 #0005,inset 0 4px 0 #fff6;overflow:hidden;touch-action:none}
+.buzz button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buzz button small{font-size:14px;font-weight:700}
+.buzz button:active{transform:translateY(5px);box-shadow:0 1px 0 #0005}
+.buzz button:disabled{opacity:.38;box-shadow:none;cursor:default}
+.buzz.n2 button{min-height:120px}
+.buzz.odd button:last-child{grid-column:1/-1}
+.n5 button,.n6 button{min-height:60px}
+@media(max-height:760px){.play .kart>svg{width:56%;margin-bottom:-28px}.play .yuz{min-height:170px}.buzz{gap:10px}.play .say{min-height:0}}
+@media(max-height:680px){.play:has(.n5,.n6) .kart>svg{display:none}}
+.ip{font-size:15px;font-weight:500;line-height:1.35;background:#23070d14;border-radius:12px;padding:7px 12px;width:100%}
+.ipb{min-height:44px;border-radius:14px;background:var(--mint);color:var(--ink);font-weight:900}
+.ipb:disabled{background:var(--deep);color:var(--paper);cursor:default}
+.kart.acik>svg{display:none}.kart.acik .yuz,.kart.acik g{animation:none}.kart.acik .yuz{gap:7px;padding:12px 14px}
+.kart.acik .yuz b{font-size:clamp(20px,7.6vw,30px)!important}
+.kart.acik .yuz strong{line-height:1.1}
+@media(max-height:760px){.play:has(.n5,.n6) .kart.acik .yuz>span{display:none}.play:has(.n5,.n6) .kart.acik .yuz{gap:5px;padding-block:9px}}
+.kart.acik .yuz:has(.sure){padding-bottom:26px}
+.bak{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,380px);margin:8px auto 0}
+.bak a{min-height:46px;display:grid;place-items:center;border-radius:14px;background:var(--deep);color:var(--paper);font-weight:700;text-decoration:none;padding:6px}
+.bak a:focus-visible{outline:3px solid var(--sun)}
+.link{background:none;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.clock{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1}
+.count{font-size:min(26vw,120px)!important}
+
+/* Tablo */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,6.5em) minmax(0,1fr) 2em;gap:10px;align-items:center;font-weight:700}
+.bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar div{height:26px;border-radius:9px;background:#f5e4d1;overflow:hidden}
+.bar div i{display:block;height:100%;border-radius:9px}
+.bar b{text-align:right;font-size:20px;font-weight:900}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words span{background:#f5e4d1;border-radius:9px;padding:4px 10px;font-weight:700;font-size:15px}
+.win{text-align:center}.win h1{font-size:clamp(36px,11vw,50px);overflow-wrap:anywhere}
+#dlg{position:fixed;inset:0;background:#23070dcc;display:none;place-items:center;padding:20px;z-index:9}
+#dlg.on{display:grid}#dlg .panel{max-width:340px;text-align:center}
+#dlg p{margin-bottom:18px}
+</style>
+
+<main id="app"></main>
+<div id="dlg" role="dialog" aria-modal="true"><div class="panel"><h2>Oyundan çıkılsın mı?</h2><p>Bu oyunun puanları silinecek.</p><div class="two"><button class="big alt" data-a="stay">Devam et</button><button class="big" data-a="home">Çık</button></div></div></div>
+
+<script>
+{
+const COL=['#ffd02e','#8ff0cf','#8fd3ff','#ffa8c5','#ff9d4d','#d9f26b'];
+/* Her satır "Sanatçı: şarkı, şarkı". Yeni şarkı eklemek için satıra yaz. */
+const songs=(era,t)=>t.trim().split('\n').flatMap(l=>{const [a,b]=l.split(/: (.+)/);return b.split(', ').map(x=>`${x}|${a}|${era}`)});
+const DECK={
+90:songs("90'lar",`Tarkan: Kıl Oldum, Hepsi Senin mi?, Kış Güneşi, Unutmamalı, Dön Bebeğim, Gül Döktüm Yollarına, Şımarık, Ölürüm Sana, Salına Salına Sinsice, İkimizin Yerine
+Sezen Aksu: Hadi Bakalım, Gülümse, Seni Yerler, Her Şeyi Yak, Masum Değiliz, Rakkas, Yalnızlık Senfonisi, Onu Alma Beni Al, Adı Bende Saklı
+Mustafa Sandal: Suç Bende, Bu Kız Beni Görmeli, Araba, Aya Benzer
+Sertab Erener: Sakin Ol, Aldırma Deli Gönlüm, Lâl, Rüya, Mecbursun, İncelikler Yüzünden
+Levent Yüksel: Medcezir, Tuana, Yeter ki Onursuz Olmasın Aşk, Zalim
+Yonca Evcimik: Abone, Bandıra Bandıra
+Kenan Doğulu: Yaparım Bilirsin, Tutamıyorum Zamanı
+Serdar Ortaç: Karabiberim, Ben Adam Olmam, Yaz Yağmuru, Gamzelim
+Aşkın Nur Yengi: Ayrılmam, Serserim Benim, Karanfil, Ay İnanmıyorum
+Çelik: Ateşteyim, Hercai, Kızımız Olacaktı
+İzel-Çelik-Ercan: Özledim
+Burak Kut: Benimle Oynama, Bebeğim, Yaşandı Bitti
+Rafet El Roman: Sorma Neden, Macera Dolu Amerika
+Hakan Peker: Karam, Ateşini Yolla Bana, Camdan Cama
+Yaşar: Divane, Birtanem, Kumralım
+Kayahan: Gözlerinin Hapsindeyim, Yemin Ettim, Odalarda Işıksızım
+Nilüfer: Şov Yapma, Son Arzum, Mavilim, Çok Uzaklarda
+Harun Kolçak: Gir Kanıma, Elimde Değil
+Fatih Erkoç: Ellerim Bomboş
+Barış Manço: Ayı, Müsaadenizle Çocuklar
+MFÖ: Ali Desidero
+Cem Karaca: Raptiye Rap Rap
+Candan Erçetin: Umrumda Değil, Sevdim Sevilmedim, Yalan, Onlar Yanlış Biliyor
+Nazan Öncel: Geceler Kara Tren, Gitme Kal Bu Şehirde, Erkekler de Yanar, Beni Hatırla
+Şebnem Ferah: Vazgeçtim Dünyadan, Bu Aşk Fazla Sana, Yağmurlar
+Teoman: Ne Ekmek Ne de Su, Papatya
+Özlem Tekin: Aşk Her Şeyi Affeder mi?, Duvaksız Gelin
+Haluk Levent: Yollarda Bulurum Seni
+Kargo: Yıldızların Altında
+Duman: Köprüaltı
+Gülşen: Be Adam
+Ebru Gündeş: Tanrı Misafiri, Demir Attım Yalnızlığa, Fırtınalar
+Yıldız Tilbe: Delikanlım, El Adamı
+Mirkelam: Her Gece, Tavla
+Demet Sağıroğlu: Arnavut Kaldırımı, Kınalı Bebek
+Tayfun: Hadi Yine İyisin
+Ferda Anıl Yarkın: Sonuna Kadar
+Asya: Vurulmuşum Sana, Olmadı Yar
+Kerim Tekin: Kar Beyaz
+Reyhan Karaca: Sevdik Sevdalandık
+Ege: Delice Bir Sevda
+Bendeniz: Kırmızı Biber
+Emel Müftüoğlu: Hovarda
+Mansur Ark: Maalesef
+Doğuş: Gamsız
+İbrahim Tatlıses: Haydi Söyle
+Mahsun Kırmızıgül: Alem Buysa Kral Sensin`),
+2000:songs("2000'ler",`Tarkan: Kuzu Kuzu, Hüp, Verme, Gitti Gideli, Bir Oluruz Yolunda, Dudu, Gülümse Kaderine, Vay Anam Vay, Arada Bir, Pare Pare
+Hande Yener: Yalanın Batsın, Sen Yoluna Ben Yoluma, Kırmızı, Acele Etme, Kelepçe, Aşkın Ateşi, Kibir, Romeo, Hayrola
+Demet Akalın: Bebek, Afedersin, Mantık, Tatil, Toz Pembe
+Gülşen: Of Of, Sarışınım, Nazar Değmesin, Ya Tutarsa, Yurtta Aşk Cihanda Aşk, Bi' An Gel, Ezberbozan
+Kenan Doğulu: Aşkım Aşkım, Çakkıdı, Baş Harfi Ben, Shake It Up Şekerim
+Sertab Erener: Kumsalda, Everyway That I Can, Aşk, Bu Böyle
+Serdar Ortaç: Dansöz, Mesafe, Şeytan, Nefes
+Mustafa Sandal: Pazara Kadar, İsyankar
+Sezen Aksu: Keskin Bıçak, Oh Oh
+Murat Boz: Aşkı Bulamam Ben, Püf, Para Yok
+Hadise: Deli Oğlan, Düm Tek Tek, Evlenmeliyiz, Aşk Kaç Beden Giyer
+Murat Dalkılıç: Kasaba
+Nil Karaibrahimgil: Bütün Kızlar Toplandık, Kek, Peri, Pırlanta, Seviyorum Sevmiyorum
+Göksel: Depresyondayım, Karar Verdim, Acıyor
+Nazan Öncel: Nereye Böyle, Atıyosun, Aşkım Baksana Bana
+Emre Altuğ: Sıcak, Bu Kadar mı?
+Emre Aydın: Afili Yalnızlık, Belki Bir Gün Özlersin, Kim Dokunduysa Sana
+Şebnem Ferah: Sigara, Mayın Tarlası, Ben Şarkımı Söylerken, Can Kırıkları, Çakıl Taşları, Sil Baştan
+Teoman: Paramparça, İstanbul'da Sonbahar, Rüzgar Gülü, Gönülçelen, İki Yabancı, Kupa Kızı ve Sinek Valesi
+Duman: Her Şeyi Yak, Bu Akşam, Belki Alışman Lazım, Aman Aman, Senden Daha Güzel
+Mor ve Ötesi: Cambaz, Bir Derdim Var, Deli
+maNga: Bir Kadın Çizeceksin, Dursun Zaman, Cevapsız Sorular, Dünyanın Sonuna Doğmuşum
+Athena: For Real, Arsız Gönül
+Hayko Cepkin: Fırtınam
+Vega: Bu Sabahların Bir Anlamı Olmalı, İz Bırakanlar Unutulmaz
+Yüksek Sadakat: Belki Üstümüzden Bir Kuş Geçer
+Gripin: Böyle Kahpedir Dünya
+Pinhani: Hele Bi Gel, Beni Al, Ne Güzel Güldün
+Haluk Levent: Elfida
+Kıraç: Endamın Yeter
+Funda Arar: Haberin Var mı?, Seni Düşünürüm, Senden Öğrendim
+Sıla: …dan Sonra, İnşallah, Sevişmeden Uyumayalım
+Mustafa Ceceli: Unutamam, Hastalıkta Sağlıkta, Limon Çiçekleri
+Ferhat Göçer: Cennet, Yastayım, Biri Bana Gelsin
+İsmail YK: Şappur Şuppur, Git Hadi Git, Allah Belanı Versin, Bombabomba.com
+Ebru Gündeş: Kaçak
+Candan Erçetin: Elbette, Gamsız Hayat, Melek
+Rafet El Roman: Kalbine Sürgün
+Yalın: Zalim, Küçücüğüm, Keyfi Yolunda
+Bengü: Korkma Kalbim, Gezegen, Unut Beni
+Ziynet Sali: Herkes Evine, Beş Çayı
+Atiye: Muamma, Salla
+Ceza: Holocaust, Fark Var, Yerli Plaka
+Sagopa Kajmer: Baytar, Bir Pesimistin Gözyaşları
+Grup Hepsi: Olmaz Oğlan, Kalpsizsin, 4 Peynirli Pizza
+Ajda Pekkan: Vitrin, Amazon
+Gökhan Özen: Aramazsan Arama, Bize Aşk Lazım
+Soner Sarıkabadayı: Buz
+Keremcem: Eylül
+Badem: Sen Ağlama
+Tuğba Ekinci: O Şimdi Asker
+Davut Güloğlu: Nurcanım`),
+kelime:`Aşk, Sevda, Kalp, Yürek, Sevgilim, Yar, Canım, Öpmek, Sarılmak, Özlem, Hasret, Ayrılık, Veda, Gözyaşı, Ağlamak, Unutmak, Affet, Terk, Yalan, Kıskanç, Gönül, Dert, Acı, Yara, Aşık, Seviyorum, Gözlerin, Saçların, Dudak, Ellerin, Tenin, Kokun, Hatıra, Pişman, İhanet, Söz, Yemin, Mutluluk, Yalnız, Bekledim, Dön, Git, Kal, Bitti, Sensiz, Seninle, Sonsuz, Deli, Tutku, Kavuşmak, Gece, Güneş, Ay, Yıldız, Yağmur, Kar, Rüzgâr, Deniz, Dağ, Gökyüzü, Bulut, Bahar, Yaz, Sonbahar, Kış, Gül, Çiçek, Papatya, Yaprak, Ağaç, Toprak, Ateş, Su, Dalga, Kuş, Martı, Güvercin, Kelebek, Sabah, Akşam, Karanlık, Işık, Fırtına, Sahil, Ada, Nehir, Çöl, Mavi, Siyah, Beyaz, Kırmızı, Yeşil, Sarı, Duman, Gölge, Dünya, Hayat, Kader, Nefes, Yol, Zaman, Şehir, İstanbul, Ankara, İzmir, Sokak, Ev, Kapı, Pencere, Oda, Telefon, Mektup, Fotoğraf, Ayna, Şarkı, Şişe, Kadeh, Sigara, Çay, Kahve, Anne, Baba, Çocuk, Kardeş, Arkadaş, Düğün, Gelin, Dans, Oyun, Para, Tren, Gemi, Araba, Bavul, Masal, Rüya, Uyku, Dua, Melek, Şeytan, Cennet, Yarın, Dün, Pazar, Ömür, Yaş, Kadın, Adam, Vapur, Köprü, Anahtar, Yastık, Defter, Kalem, Takvim, Merdiven, Balkon, Çanta, Ceket, Elbise, Ayakkabı, Yüzük, Küpe, Şeker, Bal, Tuz, Limon, Elma, Nar, Kiraz, Balık, Aslan, Kedi, Yılan, Ceylan, Kurşun, Bıçak, Zincir, Kafes, Kumar, Doktor, Postacı, Kaptan, Şoför, Komşu, Pazartesi, Eylül, Kasım, Haziran, Mayıs, Şubat, Radyo, Film, Perde, Tango, Gitar, Davul, Roman`.split(', ')};
+/* Sanatçı ipuçları */
+const BIO=Object.fromEntries(`Tarkan: Lakabı Megastar, pop
+Sezen Aksu: Lakabı Minik Serçe, birçok ünlü şarkının da sözlerini yazdı
+Mustafa Sandal: Erkek şarkıcı, hareketli pop
+Sertab Erener: 2003 Eurovision birincimiz
+Levent Yüksel: Erkek şarkıcı, bas gitar da çalıyor
+Yonca Evcimik: Kadın şarkıcı, danslarıyla ünlü
+Kenan Doğulu: 2007'de Eurovision'da bizi temsil etti
+Serdar Ortaç: Erkek şarkıcı ve besteci, hareketli pop
+Aşkın Nur Yengi: Kadın şarkıcı, pop
+Çelik: Erkek şarkıcı, bir ara İzel ve Ercan ile üçlüydü
+İzel-Çelik-Ercan: 90'ların başının pop üçlüsü
+Burak Kut: Erkek şarkıcı, 90'ların genç idolü
+Rafet El Roman: Erkek şarkıcı, romantik pop
+Hakan Peker: Erkek şarkıcı, dansçılıktan geliyor
+Yaşar: Erkek şarkıcı, gitarlı romantik şarkılar
+Kayahan: Erkek şarkıcı ve besteci, gitarıyla tanınır
+Nilüfer: Kadın şarkıcı, 70'lerden beri sahnede
+Harun Kolçak: Erkek şarkıcı, güçlü sesiyle tanınır
+Fatih Erkoç: Erkek şarkıcı, trombon da çalıyor
+Barış Manço: Uzun saçları ve yüzükleriyle Anadolu rock efsanesi
+MFÖ: Mazhar, Fuat ve Özkan
+Cem Karaca: Anadolu rock efsanesi, tok sesli
+Candan Erçetin: Kadın şarkıcı, Galatasaray Liseli
+Nazan Öncel: Kadın şarkıcı, şarkılarını kendi yazıyor
+Şebnem Ferah: Kadın rock şarkıcısı
+Teoman: Erkek rock şarkıcısı, kısık sesiyle tanınır
+Özlem Tekin: Kadın rock şarkıcısı
+Haluk Levent: Rock şarkıcısı, AHBAP'ın kurucusu
+Kargo: Rock grubu
+Duman: Rock grubu, solisti Kaan Tangöze
+Gülşen: Kadın şarkıcı, pop
+Ebru Gündeş: Kadın şarkıcı, arabesk ve fantezi
+Yıldız Tilbe: Kadın şarkıcı, başkalarına da çok şarkı yazdı
+Mirkelam: Klibinde koşan adam
+Kerim Tekin: Genç yaşta kaybettiğimiz erkek pop şarkıcısı
+İbrahim Tatlıses: Lakabı İmparator, Urfalı
+Mahsun Kırmızıgül: Şarkıcı, sonra film yönetmeni oldu
+Hande Yener: Kadın şarkıcı, dans pop
+Demet Akalın: Kadın şarkıcı, eski manken
+Murat Boz: Erkek şarkıcı, O Ses Türkiye jürisi
+Hadise: 2009'da Eurovision'da bizi temsil etti
+Murat Dalkılıç: Erkek şarkıcı, pop
+Nil Karaibrahimgil: Kadın şarkıcı, Özgür Kız reklamıyla tanındı
+Göksel: Kadın şarkıcı, yumuşak sesli pop
+Emre Altuğ: Erkek şarkıcı ve oyuncu
+Emre Aydın: Erkek rock şarkıcısı, eskiden 6. Cadde'deydi
+Mor ve Ötesi: Rock grubu, 2008 Eurovision temsilcimiz
+maNga: Rock grubu, 2010 Eurovision ikincimiz
+Athena: Gökhan ve Hakan ikizlerin ska punk grubu
+Hayko Cepkin: Sert rock ve çığlık vokal
+Vega: Rock grubu, solisti Deniz Özbey
+Yüksek Sadakat: Rock grubu, 2011 Eurovision temsilcimiz
+Gripin: Rock grubu
+Pinhani: Kavak Yelleri dizisinin müzikleriyle tanındı
+Kıraç: Anadolu rock, dizi müzikleri
+Funda Arar: Kadın şarkıcı, güçlü ve duygusal yorum
+Sıla: Kadın şarkıcı, şarkılarını kendi yazıyor
+Mustafa Ceceli: Erkek şarkıcı ve aranjör, romantik pop
+Ferhat Göçer: Doktor olan erkek şarkıcı
+İsmail YK: Yurtseven Kardeşler'den, hareketli arabesk pop
+Yalın: Erkek şarkıcı, gitarlı romantik pop
+Bengü: Kadın şarkıcı, pop
+Ziynet Sali: Kıbrıslı kadın şarkıcı
+Ceza: Hızlı söyleyen rapçi
+Sagopa Kajmer: Karanlık ve duygusal rap
+Grup Hepsi: Dört kızdan oluşan pop grubu
+Ajda Pekkan: Lakabı Süperstar
+Gökhan Özen: Erkek şarkıcı, romantik pop
+Keremcem: Erkek şarkıcı ve oyuncu
+Davut Güloğlu: Karadenizli erkek şarkıcı
+Tayfun: Erkek şarkıcı, 90'lar popu
+Ferda Anıl Yarkın: Erkek şarkıcı, romantik 90'lar popu
+Reyhan Karaca: Kadın şarkıcı, 90'lar popu
+Ege: Erkek şarkıcı, romantik 90'lar popu
+Bendeniz: Kadın şarkıcı, 90'lar popu
+Emel Müftüoğlu: Kadın şarkıcı, 90'lar popu
+Mansur Ark: Erkek şarkıcı, 90'lar popu
+Doğuş: Erkek şarkıcı, 90'ların sonunda çıktı
+Soner Sarıkabadayı: Erkek şarkıcı ve besteci, başkalarına da çok şarkı yazdı
+Badem: Pop rock grubu
+Tuğba Ekinci: Kadın şarkıcı, eğlenceli 2000'ler popu`.split('\n').map(l=>l.split(/: (.+)/)));
+function hint(){
+ const [t,a]=S.word.split('|'),all=[...DECK[90],...DECK[2000]].map(x=>x.split('|'));
+ if(!a){const w=t.toLocaleLowerCase('tr'),m=all.filter(x=>x[0].toLocaleLowerCase('tr').split(/[^\p{L}]+/u).some(k=>k===w||(w.length>3&&k.startsWith(w)))).slice(0,2);return m.length?'Adında geçen: '+m.map(x=>`${x[0]} (${x[1]})`).join(', '):''}
+ const o=all.filter(x=>x[1]===a&&x[0]!==t).slice(0,3).map(x=>x[0]);
+ return [BIO[a],o.length?'Diğer şarkıları: '+o.join(', '):''].filter(Boolean).join('. ')}
+const DN={90:"90'lar",2000:"2000'ler",mix:'İkisi karışık',kelime:'Tek kelime'};
+const KEY='dilimin-ucunda.v1',app=document.getElementById('app'),dlg=document.getElementById('dlg');
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names:S.names,mode:S.mode,deck:S.deck,goal:S.goal,sec:S.sec,sur:S.sur,mute:S.mute,seen:S.seen}))}catch{}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const vib=x=>{try{navigator.vibrate?.(x)}catch{}};
+let S,tm=null,busy=0,lastTick=-1;
+
+/* Ses */
+let AC;
+function note(f,at=0,len=.15,type='triangle',v=.2){
+ if(S.mute)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len)}catch{}}
+const snd={tap:()=>note(620,0,.07),tick:()=>note(880,0,.06,'square',.05),go:()=>note(1046,0,.3),
+ buzz:i=>{note(300+i*70,0,.3,'square',.12)},ok:()=>[523,659,784].forEach((f,i)=>note(f,i*.09,.25)),
+ no:()=>[260,196].forEach((f,i)=>note(f,i*.15,.28,'sawtooth',.1)),win:()=>[523,659,784,1047,784,1047].forEach((f,i)=>note(f,i*.13,.35))};
+
+/* Mola ritmi: özgün, hiçbir şarkıdan alınmadı */
+let BG;
+function hush(){if(BG){try{BG.gain.value=0;BG.disconnect()}catch{}BG=null}}
+function beat(len){
+ hush();if(S.mute||len<.3)return;
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+  const out=BG=AC.createGain();out.gain.value=.8;out.connect(AC.destination);
+  const t0=AC.currentTime+.35,st=60/112/2,nb=AC.createBuffer(1,AC.sampleRate*.12|0,AC.sampleRate),d=nb.getChannelData(0);
+  for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
+  const tone=(f,t,l,v,ty,f2)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+l);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(out);o.start(t);o.stop(t+l)};
+  const hit=(t,v,fr)=>{const b=AC.createBufferSource(),q=AC.createBiquadFilter(),g=AC.createGain();b.buffer=nb;q.type='highpass';q.frequency.value=fr;g.gain.value=v;b.connect(q).connect(g).connect(out);b.start(t)};
+  const root=[110,146.8,98,130.8];
+  for(let i=0;t0+i*st<AC.currentTime+len-.2;i++){const t=t0+i*st,k=i%8,f=root[(i/8|0)%4];
+   if(k===0||k===4||k===5)tone(130,t,.22,.6,'sine',45);
+   if(k===2||k===6)hit(t,.5,1200);hit(t,k%2?.16:.07,6000);
+   if(k===0||k===3||k===6)tone(f,t,.28,.22,'triangle');
+   if(k%2)[2,2.997,4].forEach(m=>tone(f*m,t,.14,.045,'square'))}
+ }catch{}}
+
+/* Kartlar */
+function draw(){
+ const all=S.deck==='mix'?[...DECK[90],...DECK[2000]]:DECK[S.deck];
+ let left=all.filter(w=>!S.seen.includes(w));
+ if(!left.length){S.seen=S.seen.filter(w=>!all.includes(w));left=all.filter(w=>w!==S.word)}
+ S.word=left[Math.random()*left.length|0];S.hint=false;S.seen.push(S.word);save();
+ const r=Math.random();S.kind=S.mode==='kap'&&S.sur&&S.round>1?(r<.15?'gold':r<.27?'steal':''):'';
+}
+const names=()=>S.names.map((n,i)=>n.trim()||`Oyuncu ${i+1}`);
+
+/* Çizim */
+const I={on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+const mute=()=>`<button class="ic" data-a="mute" aria-label="Sesi aç veya kapat">${S.mute?I.off:I.on}</button>`;
+const bar=t=>`<div class="top"><button class="ic" data-a="quit" aria-label="Çık">${I.x}</button><span>${t}</span>${mute()}</div>`;
+const disc=(inner,o={})=>`<div class="disc${o.still?' still':''}"><svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#1c0a0e"/>${[88,82,76,70,64].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#4a2a31" stroke-width="1"/>`).join('')}<path d="M100 100L58 17A94 94 0 0 1 92 6zM100 100L142 183A94 94 0 0 1 108 194z" fill="#fff" opacity=".13"/></svg><div class="label ${o.kind||''}">${inner}</div></div>`;
+const face=()=>{const [t,a,e]=S.word.split('|'),m=Math.max(...t.split(' ').map(x=>x.length)),z=Math.min(54,270/m/.66,t.length>22?36:54);
+ const ip=S.hint&&['buzz','fast'].includes(S.scr)?hint():'';
+ return `<div class="kart ${S.kind}${ip?' acik':''}"><svg viewBox="0 0 200 100" aria-hidden="true"><g><circle cx="100" cy="100" r="96" fill="#1c0a0e"/>${[88,80,72,64,56].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#4a2a31"/>`).join('')}<path d="M100 100L58 14A96 96 0 0 1 92 4zM100 100L142 186A96 96 0 0 1 108 196z" fill="#fff" opacity=".14"/></g></svg><div class="yuz"><span>${e||'Kelime'}</span><b style="font-size:clamp(20px,${(z/3.9).toFixed(1)}vw,${z.toFixed(0)}px)">${t}</b><em>${a||'Bu kelimenin geçtiği bir şarkı söyle'}</em>${ip?`<p class="ip">${ip}</p>`:''}${S.kind?`<strong>${S.kind==='gold'?'Altın kart: 2 kart sayılır':'Kapkaç: liderden 1 kart çal'}</strong>`:''}${['sing','fast','cal'].includes(S.scr)?`<div class="sure"><i id="arc" style="background:${COL[S.who]}"></i></div>`:''}</div></div>`};
+const ipb=()=>{const h=hint();return `<button class="ipb" data-a="ipucu" ${S.hint||!h?'disabled':''}>${h?S.hint?'İpucu açık':'İpucu':'İpucu yok'}</button>`};
+const bak=()=>{const [t,a]=S.word.split('|');if(!a)return'';const q=x=>encodeURIComponent(`${a} ${t}${x}`);
+ return `<div class="bak"><a href="https://www.google.com/search?q=${q(' şarkı sözleri')}" target="_blank" rel="noopener">Sözlerine bak</a><a href="https://www.youtube.com/results?search_query=${q('')}" target="_blank" rel="noopener">Şarkıyı dinle</a></div>`};
+const seg=(k,o)=>`<div class="seg">${o.map(([v,t])=>`<button data-a="set" data-k="${k}" data-v="${v}" class="${String(S[k])===String(v)?'on':''}" aria-pressed="${String(S[k])===String(v)}">${t}</button>`).join('')}</div>`;
+const table=()=>{const n=names(),m=Math.max(1,...S.score);return `<div class="bars">${S.score.map((s,i)=>[s,i]).sort((a,b)=>b[0]-a[0]).map(([s,i])=>`<div class="bar"><span>${esc(n[i])}</span><div><i style="width:${s/m*100}%;background:${COL[i]}"></i></div><b>${s}</b></div>`).join('')}</div>`};
+
+function render(){
+ clearInterval(tm);const n=names(),p=S.scr;let h='';
+ if(p==='home'){const min=S.mode==='kap'?2:1;h=`<div class="scr">
+  <div class="top"><span></span>${mute()}</div>
+  <header class="hero">${disc('<b>Nakaratı<br>söyle!</b>')}<h1>Dilimin Ucunda</h1><p>Kartta şarkının adını gör, nakaratını herkesten önce söyle.</p></header>
+  <section class="panel"><h2>Hangi yılların şarkıları?</h2>${seg('deck',Object.entries(DN))}</section>
+  <section class="panel"><h2>Kimler oynuyor?</h2>${S.names.map((x,i)=>`<div class="pl"><i style="background:${COL[i]}"></i><input id="p${i}" data-i="${i}" maxlength="14" autocomplete="off" value="${esc(x)}" placeholder="Oyuncu ${i+1}" aria-label="${i+1}. oyuncunun adı">${S.names.length>min?`<button data-a="del" data-v="${i}" aria-label="${i+1}. oyuncuyu çıkar">×</button>`:''}</div>`).join('')}${S.names.length<6?'<button class="add" data-a="add">Oyuncu ekle</button>':''}</section>
+  <button class="big" data-a="start">Başla</button>
+  <section class="panel opt"><div class="modes"><button data-a="set" data-k="mode" data-v="kap" class="${S.mode==='kap'?'on':''}"><b>Kart kapma</b>İlk basan söyler, kartı alır</button><button data-a="set" data-k="mode" data-v="hiz" class="${S.mode==='hiz'?'on':''}"><b>Hızlı tur</b>60 saniyede en çok şarkı</button></div>
+   ${S.mode==='kap'?`<div><span>Kaç kart alan kazanır?</span>${seg('goal',[[5,'5'],[7,'7'],[10,'10'],[15,'15']])}</div><div><span>Kaç saniye söylenecek?</span>${seg('sec',[[5,'5 sn'],[10,'10 sn'],[15,'15 sn']])}</div><div><span>Sürpriz kartlar</span>${seg('sur',[[true,'Açık'],[false,'Kapalı']])}</div>`:''}</section>
+  <details class="panel"><summary>Nasıl oynanır?</summary><ol>${S.mode==='kap'?`<li>Telefonu ortaya koyun. Kartta bir şarkının adı ve söyleyeni çıkar.</li><li>Nakaratı hatırlıyorsan kendi rengine bas ve hemen söyle. Kimse hatırlamıyorsa “İpucu”na bakın.</li><li>${S.sec} saniye takılmadan söylersen kart senin. Takılırsan o kartta hakkın biter, diğerleri devam eder.</li><li>Kart alınınca 10 saniyelik ritim çalar, nakaratı hep beraber söylersiniz.</li><li>Doğru söyleyip söylemediğine grup karar verir. Emin değilseniz kartın altındaki “Sözlerine bak” ile kontrol edin.</li><li>Altın kart 2 kart sayılır. Kapkaç kartını alan, liderden bir kart da çalar.</li>`:'<li>Sırası gelen telefonu eline alır, 60 saniyesi başlar.</li><li>Karttaki şarkının nakaratını söyle, “Söyledim”e bas. Hatırlamazsan pas geç.</li><li>Doğru söyleyip söylemediğine grup karar verir. En çok söyleyen kazanır.</li>'}<li>“Tek kelime” destesinde şarkı adı yerine bir kelime çıkar, içinde o kelime geçen bir şarkı söylersin.</li></ol></details></div>`}
+ if(p==='count')h=`<div class="scr play">${bar(`${S.round}. kart`)}<div class="stage">${disc(`<b class="count" id="cn">3</b>`)}<p class="say">Parmaklar hazır!</p></div></div>`;
+ if(p==='buzz')h=`<div class="scr play">${bar(`${S.goal} kart alan kazanır`)}<div class="stage">${face()}</div>
+  <div class="buzz n${n.length}${n.length%2?' odd':''}">${n.map((x,i)=>`<button data-b="${i}" style="background:${COL[i]}" ${S.out.includes(i)?'disabled':''}><span>${esc(x)}</span><small>${S.score[i]} kart</small></button>`).join('')}</div><div class="two">${ipb()}<button class="link" data-a="skip">Kartı geç</button></div></div>`;
+ if(p==='sing')h=`<div class="scr play">${bar('Söylüyor')}<div class="stage"><p class="say">${esc(n[S.who])}, söyle!</p>${face()}<div class="clock" id="ck"></div></div><button class="big dark" data-a="fail">Takıldı</button></div>`;
+ if(p==='judge')h=`<div class="scr play">${bar('Karar grubun')}<div class="stage">${face()}${bak()}<p class="say">Süre doldu! Doğru söyledi mi?</p></div><div class="two"><button class="big dark" data-a="fail">Sayılmaz</button><button class="big" data-a="ok">Sayılır</button></div></div>`;
+ if(p==='cal')h=`<div class="scr play">${bar('Nakarat zamanı')}<div class="stage"><p class="say"><span>${esc(S.msg)}<small>Şimdi nakaratı hep beraber söyleyin!</small></span></p>${face()}<div class="clock" id="ck"></div>${bak()}</div><button class="big" data-a="gec">Geç</button></div>`;
+ if(p==='res')h=`<div class="scr play">${bar(`${S.goal} kart alan kazanır`)}<div class="stage"><p class="say"><span>${esc(S.msg)}${S.word.includes('|')?`<small>${S.word.split('|').slice(0,2).join(', ')}</small>`:''}</span></p>${bak()}<div class="panel" style="text-align:left">${table()}</div></div><button class="big" data-a="next">Sonraki kart</button></div>`;
+ if(p==='pass')h=`<div class="scr play">${bar(`${S.who+1} / ${n.length}`)}<div class="stage">${disc(`<b style="font-size:44px">60</b><small>saniye</small>`,{still:1})}<p class="say"><span>Sıra ${esc(n[S.who])} oyuncusunda<small>Hazır olunca başlat, süre hemen işler.</small></span></p></div><button class="big" data-a="go60">Süreyi başlat</button></div>`;
+ if(p==='fast')h=`<div class="scr play">${bar(esc(n[S.who]))}<div class="stage"><div class="clock" id="ck"></div>${face()}<p class="say">${S.score[S.who]} şarkı</p></div>${ipb()}<div class="two"><button class="big dark" data-a="pas">Pas</button><button class="big" data-a="said">Söyledim</button></div></div>`;
+ if(p==='fres'){const w=S.got[S.who];h=`<div class="scr play">${bar('Süre doldu')}<div class="stage"><p class="say">${esc(n[S.who])}: ${w.length} şarkı</p><div class="panel" style="overflow:auto">${w.length?`<div class="words">${w.map(x=>`<span>${x.split('|')[0]}</span>`).join('')}</div>`:'<p>Bu tur hiç şarkı çıkmadı.</p>'}</div></div><button class="big" data-a="fnext">${S.who+1<n.length?'Sıradaki oyuncu':'Sonuçlar'}</button></div>`}
+ if(p==='end'){const m=Math.max(...S.score),w=n.filter((_,i)=>S.score[i]===m),solo=n.length===1;
+  h=`<div class="scr"><div class="top"><span></span>${mute()}</div><div class="win">${disc(`<b style="font-size:min(20vw,84px)">${m}</b><small>${S.mode==='kap'?'kart':'şarkı'}</small>`)}<h1>${solo?'Tur bitti':w.length>1?'Berabere!':esc(w[0])+' kazandı!'}</h1>${w.length>1?`<p>${esc(w.join(', '))}</p>`:''}</div><section class="panel"><h2>Puanlar</h2>${table()}</section><button class="big" data-a="start">Tekrar oyna</button><button class="big dark" data-a="home">Ana sayfa</button></div>`}
+ app.innerHTML=h;
+ if(p==='count')tick(()=>{const l=Math.ceil((S.end-Date.now())/1000);if(l<=0){snd.go();go('buzz');return}const c=document.getElementById('cn');if(l!==lastTick){lastTick=l;c.textContent=l;snd.tick()}});
+ if(p==='sing')tick(()=>clock(S.sec,()=>{vib(80);snd.go();busy=Date.now()+400;go('judge')}));
+ p==='cal'?beat(Math.max(0,S.end-Date.now())/1000):hush();
+ if(p==='cal')tick(()=>clock(10,A.gec));
+ if(p==='fast')tick(()=>clock(60,()=>{vib([80,50,80]);snd.no();busy=Date.now()+700;go('fres')}));
+}
+function tick(f){lastTick=-1;f();if(S.scr==='count'||S.scr==='sing'||S.scr==='fast'||S.scr==='cal')tm=setInterval(f,80)}
+function clock(tot,done){const ms=S.end-Date.now();if(ms<=0)return done();const l=Math.ceil(ms/1000),k=document.getElementById('ck');
+ document.getElementById('arc').style.width=ms/tot/10+'%';
+ if(l!==lastTick){lastTick=l;k.textContent=l;if(l<=3)snd.tick()}}
+function go(s){S.scr=s;render()}
+
+/* Akış */
+function deal(){S.round++;S.out=[];draw();S.end=Date.now()+3000;go('count')}
+function buzz(i){if(S.scr!=='buzz'||S.out.includes(i)||i>=S.names.length||dlg.classList.contains('on'))return;S.who=i;S.end=Date.now()+S.sec*1000;busy=Date.now()+700;snd.buzz(i);vib(50);go('sing')}
+function fail(){snd.no();S.out.push(S.who);if(S.out.length>=S.names.length){S.msg='Kart kimseye gitmedi.';return go('res')}busy=Date.now()+400;go('buzz')}
+function ok(){
+ const n=names(),w=S.who;let m=`${n[w]} kartı kaptı!`;S.score[w]+=S.kind==='gold'?2:1;
+ if(S.kind==='gold')m=`${n[w]} altın kartı aldı: 2 kart!`;
+ if(S.kind==='steal'){let v=-1;S.score.forEach((s,i)=>{if(i!==w&&s>0&&(v<0||s>S.score[v]))v=i});if(v>=0){S.score[v]--;S.score[w]++;m=`${n[w]} kartı aldı, ${n[v]} bir kart kaybetti!`}}
+ S.msg=m;S.nx=S.score[w]>=S.goal?'end':'res';snd.ok();S.end=Date.now()+10000;go('cal')}
+const A={
+ mute(b){S.mute=!S.mute;save();if(S.mute)hush();else if(S.scr==='cal')beat((S.end-Date.now())/1000);document.querySelectorAll('[data-a=mute]').forEach(x=>x.innerHTML=S.mute?I.off:I.on);snd.tap()},
+ set(b){const v=b.dataset.v,k=b.dataset.k;S[k]=v==='true'?true:v==='false'?false:/^\d+$/.test(v)?+v:v;if(S.mode==='kap'&&S.names.length<2)S.names.push('');save();snd.tap();const y=scrollY,o=document.querySelector('details')?.open;render();if(o)document.querySelector('details').open=true;scrollTo(0,y)},
+ add(){S.names.push('');save();render();document.getElementById('p'+(S.names.length-1)).focus()},
+ del(b){S.names.splice(+b.dataset.v,1);save();render()},
+ start(){S.score=S.names.map(()=>0);S.got=S.names.map(()=>[]);S.round=0;S.who=0;S.kind='';scrollTo(0,0);snd.tap();S.mode==='kap'?deal():go('pass')},
+ skip(){snd.no();S.msg='Kart kimseye gitmedi.';go('res')},fail,ok,next:deal,
+ go60(){draw();S.end=Date.now()+60000;snd.go();go('fast')},
+ pas(){snd.tap();draw();go('fast')},said(){snd.ok();vib(20);S.score[S.who]++;S.got[S.who].push(S.word);draw();go('fast')},
+ fnext(){if(++S.who<S.names.length)go('pass');else{S.who=0;snd.win();go('end')}},
+ ipucu(){S.hint=true;snd.tap();render()},gec(){busy=Date.now()+350;if(S.nx==='end')snd.win();go(S.nx)},
+ quit(){hush();S.left=S.end-Date.now();clearInterval(tm);dlg.classList.add('on');dlg.querySelector('button').focus()},
+ stay(){dlg.classList.remove('on');S.end=Date.now()+S.left;render()},
+ home(){dlg.classList.remove('on');go('home');scrollTo(0,0)}};
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled&&Date.now()>busy){e.preventDefault();buzz(+b.dataset.b)}});
+document.addEventListener('click',e=>{const z=e.target.closest('[data-b]');if(z&&e.detail===0)return buzz(+z.dataset.b);const b=e.target.closest('[data-a]');if(!b||Date.now()<busy)return;A[b.dataset.a](b)});
+document.addEventListener('keydown',e=>{if(S.scr==='buzz'&&/^[1-6]$/.test(e.key)&&!e.repeat)buzz(e.key-1)});
+app.addEventListener('input',e=>{if(e.target.dataset.i){S.names[+e.target.dataset.i]=e.target.value;save()}});
+
+function start(d){
+ const c=load();
+ S=d?.S?.names?d.S:{scr:'home',names:['',''],mode:'kap',deck:'mix',goal:7,sec:10,sur:true,mute:false,seen:[],score:[],got:[],out:[],round:0,who:0,word:'',kind:'',msg:'',end:0,...c};
+ render();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
