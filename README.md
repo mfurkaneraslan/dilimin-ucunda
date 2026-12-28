@@ -1,12 +1,12 @@
 # Dilimin Ucunda
 
-Tek telefonla, arkadaş grubunda oynanan Türkçe şarkı kartı oyunu. Kartta bir şarkının adı ve sanatçısı çıkar, nakaratı ilk hatırlayan butonuna basıp söyler.
+Tek telefonla, arkadaş grubunda oynanan Türkçe şarkı kartı oyunu. Kartta bir şarkının adı çıkar, nakaratı ilk hatırlayan butonuna basıp söyler.
 
 Canlı sürüm: https://claude.ai/artifact/EtedyFAems94wjYwiEane2
 
 ## Çalıştırma
 
-Oyunun tamamı `index.html` dosyasında, Rubik yazı tipi `fonts/`, logo `img/` klasöründe. Dışarıdan hiçbir şey yüklenmez. Denemek için dosyayı tarayıcıda açmak yeter.
+Oyunun tamamı `index.html` dosyasında, Rubik yazı tipi `fonts/`, logo `img/` klasöründe. Dışarıdan hiçbir şey yüklenmez. Şarkılar ayrı dosyada olduğu için sayfa bir sunucudan açılmalı: klasörde `npx serve` çalıştırmak yeter.
 
 GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 
@@ -42,7 +42,7 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 
 | Parça | Görevi |
 |---|---|
-| `DECK` | Şarkı ve kelime desteleri |
+| `sarkilar.json` | Şarkı ve kelime listesi, açılışta `yukle()` ile `DECK` içine okunur |
 | `S` | Oyunun bütün durumu |
 | `draw()` | Desteden kart çeker, görülen kartları tekrar etmez |
 | `render()` | `S.scr` değerine göre ekranı çizer |
@@ -61,13 +61,15 @@ Oyuncu adları, ayarlar ve görülen kartlar `localStorage` içinde `dilimin-ucu
 
 ## Şarkı ekleme
 
-`DECK` içindeki satırların biçimi:
+Şarkılar ve kelimeler `sarkilar.json` dosyasında. Her şarkı bir satır:
 
-```
-Sanatçı: Şarkı bir, Şarkı iki, Şarkı üç
+```json
+{"ad":"Şarkı adı","sanatci":"Sanatçı","donem":2000,"satirlar":["Birinci satır","İkinci satır"]}
 ```
 
-- Şarkı adının içinde virgül kullanma, virgül ayırıcıdır.
+- `donem` 90 ya da 2000 olur.
+- `satirlar` kartta şarkı adının altında görünür, en çok iki satır. Boşsa kartta yalnızca şarkı adı yazar. Buraya özgün cümle ya da kullanım izni alınmış söz yazılır.
+- `sanatci` ekranda görünmez, yalnızca "Sözlerine bak" ve "Şarkıyı dinle" aramalarında kullanılır.
 
 ## Bilinen eksikler
 
