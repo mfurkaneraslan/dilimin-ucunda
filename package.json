@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync": "node scripts/build.mjs && npx cap sync",
-    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#ff8a1f' --splashBackgroundColor '#ff8a1f'"
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#6b34cf' --splashBackgroundColor '#6b34cf'"
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",

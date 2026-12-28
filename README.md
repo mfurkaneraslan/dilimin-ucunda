@@ -6,7 +6,7 @@ Canlı sürüm: https://claude.ai/artifact/EtedyFAems94wjYwiEane2
 
 ## Çalıştırma
 
-Oyunun tamamı `index.html` dosyasında, Rubik yazı tipi `fonts/` klasöründe. Dışarıdan hiçbir şey yüklenmez. Denemek için dosyayı tarayıcıda açmak yeter.
+Oyunun tamamı `index.html` dosyasında, Rubik yazı tipi `fonts/`, logo `img/` klasöründe. Dışarıdan hiçbir şey yüklenmez. Denemek için dosyayı tarayıcıda açmak yeter.
 
 GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 
