@@ -14,7 +14,7 @@ GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 
 ### Kart kapma (2-6 kişi)
 
-1. 3'ten geri sayılır, kart açılır.
+1. Kart hemen açılır.
 2. Nakaratı bilen kendi renkli butonuna basar ve söylemeye başlar.
 3. Süre (5, 10 veya 15 sn) dolunca grup "Sayılır" ya da "Sayılmaz" der.
 4. Takılan ya da sayılmayan oyuncu o kartta bir daha basamaz, diğerleri devam eder.
@@ -43,10 +43,8 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 | Parça | Görevi |
 |---|---|
 | `DECK` | Şarkı ve kelime desteleri |
-| `BIO` | Sanatçı ipuçları |
 | `S` | Oyunun bütün durumu |
 | `draw()` | Desteden kart çeker, görülen kartları tekrar etmez |
-| `hint()` | İpucu metnini oluşturur |
 | `render()` | `S.scr` değerine göre ekranı çizer |
 | `A` | Butonların yaptığı işler (`data-a` ile eşleşir) |
 | `note()`, `snd` | Efekt sesleri (Web Audio) |
@@ -54,7 +52,7 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 
 ### Ekran akışı (`S.scr`)
 
-- Kart kapma: `home → count → buzz → sing → judge → cal → res`, hedefe ulaşılınca `end`
+- Kart kapma: `home → buzz → sing → judge → cal → res`, hedefe ulaşılınca `end`
 - Hızlı tur: `home → pass → fast → fres`, son oyuncudan sonra `end`
 
 ### Kayıt
@@ -70,7 +68,6 @@ Sanatçı: Şarkı bir, Şarkı iki, Şarkı üç
 ```
 
 - Şarkı adının içinde virgül kullanma, virgül ayırıcıdır.
-- Yeni sanatçı için `BIO` listesine `Sanatçı: kısa bilgi` satırı ekle. Ad iki listede de aynı yazılmalı.
 
 ## Bilinen eksikler
 

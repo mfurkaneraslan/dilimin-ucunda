@@ -10,7 +10,6 @@
 
 - 2-6 kişilik kart kapma ve 60 saniyelik hızlı tur
 - 90'lar, 2000'ler ve tek kelime desteleri
-- İpucu butonu
 - 2 kart sayılan ve liderden kart çalan sürpriz kartlar
 - Hesap ve reklam yok
 
