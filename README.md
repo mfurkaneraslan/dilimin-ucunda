@@ -88,3 +88,7 @@ Sanatçı: Şarkı bir, Şarkı iki, Şarkı üç
 ## Telif
 
 Şarkı sözleri ve kayıtları telifli olduğu için projede yer almaz. Eklemeden önce hak sahiplerinden ya da lisanslı bir servisten izin almak gerekir. 10 saniyelik ritim bu oyun için kodla üretildi.
+
+## Telefon uygulaması
+
+`.github/workflows/android.yml` her değişiklikte Android deneme uygulamasını (APK) üretir: GitHub'da **Actions > Android > son çalışma > Artifacts**. Mağaza metinleri ve imzalama adımları `magaza/MAGAZA.md` dosyasında. Uygulama kimliği `com.diliminucunda.oyun`; mağazaya ilk yüklemeden sonra değiştirilemez.

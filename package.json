@@ -1,0 +1,22 @@
+{
+  "name": "dilimin-ucunda",
+  "version": "1.0.0",
+  "description": "Dilimin Ucunda: şarkının nakaratını ilk söyleyenin kazandığı parti oyunu",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "sync": "node scripts/build.mjs && npx cap sync",
+    "assets": "npx @capacitor/assets generate --iconBackgroundColor '#e8263f' --splashBackgroundColor '#e8263f'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0",
+    "@fontsource/rubik": "^5.0.0"
+  }
+}
