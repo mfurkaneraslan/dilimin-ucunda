@@ -18,7 +18,7 @@ GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 2. Nakaratı bilen kendi renkli butonuna basar ve söylemeye başlar.
 3. Süre (5, 10 veya 15 sn) dolunca grup "Sayılır" ya da "Sayılmaz" der.
 4. Takılan ya da sayılmayan oyuncu o kartta bir daha basamaz, diğerleri devam eder.
-5. Kart kazanılınca 10 saniyelik ritim çalar, nakarat hep beraber söylenir.
+5. Kart kazanılınca 10 saniye boyunca nakarat hep beraber söylenir.
 6. Hedef kart sayısına (5, 7, 10, 15) ilk ulaşan kazanır.
 
 Sürpriz kartlar (kapatılabilir, ilk kartta çıkmaz):
@@ -48,7 +48,7 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 | `render()` | `S.scr` değerine göre ekranı çizer |
 | `A` | Butonların yaptığı işler (`data-a` ile eşleşir) |
 | `note()`, `snd` | Efekt sesleri (Web Audio) |
-| `beat()`, `hush()` | 10 saniyelik ritmi başlatır ve durdurur |
+| `ac()` | Google ve YouTube aramasını uygulama içi pencerede açar, süreyi durdurur |
 
 ### Ekran akışı (`S.scr`)
 
@@ -68,7 +68,7 @@ Oyuncu adları, ayarlar ve görülen kartlar `localStorage` içinde `dilimin-ucu
 ```
 
 - `donem` 90 ya da 2000 olur.
-- `satirlar` kartta şarkı adının altında görünür, en çok iki satır. Boşsa kartta yalnızca şarkı adı yazar. Buraya özgün cümle ya da kullanım izni alınmış söz yazılır.
+- `satirlar` kartta şarkı adının altında görünür, en çok iki satır. Boşsa kartta yalnızca şarkı adı yazar. Şu anki cümleler bu oyun için özgün yazıldı, sözlerden alıntı değil. Şarkı sözü eklenecekse önce kullanım izni gerekir.
 - `sanatci` ekranda görünmez, yalnızca "Sözlerine bak" ve "Şarkıyı dinle" aramalarında kullanılır.
 
 ## Bilinen eksikler
@@ -86,7 +86,7 @@ Oyuncu adları, ayarlar ve görülen kartlar `localStorage` içinde `dilimin-ucu
 
 ## Telif
 
-Şarkı sözleri ve kayıtları telifli olduğu için projede yer almaz. Eklemeden önce hak sahiplerinden ya da lisanslı bir servisten izin almak gerekir. 10 saniyelik ritim bu oyun için kodla üretildi.
+Şarkı sözleri ve kayıtları telifli olduğu için projede yer almaz. Eklemeden önce hak sahiplerinden ya da lisanslı bir servisten izin almak gerekir.
 
 ## iPhone (TestFlight)
 
