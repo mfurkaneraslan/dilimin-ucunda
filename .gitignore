@@ -9,3 +9,4 @@ ios/App/App/config.xml
 *.jks
 *.keystore
 .DS_Store
+ios/App/CapApp-SPM/symlinks/
