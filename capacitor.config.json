@@ -1,9 +1,10 @@
 {
-  "appId": "com.diliminucunda.oyun",
+  "appId": "com.mfurkaneraslan.diliminucunda",
   "appName": "Dilimin Ucunda",
   "webDir": "www",
   "backgroundColor": "#e8263f",
   "ios": {
-    "contentInset": "never"
+    "contentInset": "never",
+    "backgroundColor": "#e8263f"
   }
 }

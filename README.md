@@ -6,7 +6,7 @@ Canlı sürüm: https://claude.ai/artifact/EtedyFAems94wjYwiEane2
 
 ## Çalıştırma
 
-Oyunun tamamı `index.html` dosyasında. Kurulum, derleme ya da sunucu gerekmez: dosyayı tarayıcıda açmak yeter. Dışarıdan yüklenen tek şey Google Fonts'taki Rubik yazı tipi; internet yoksa sistem yazı tipi kullanılır.
+Oyunun tamamı `index.html` dosyasında, Rubik yazı tipi `fonts/` klasöründe. Dışarıdan hiçbir şey yüklenmez. Denemek için dosyayı tarayıcıda açmak yeter.
 
 GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 
@@ -59,7 +59,7 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 
 ### Kayıt
 
-Oyuncu adları, ayarlar ve görülen kartlar `localStorage` içinde `dilimin-ucunda.v1` anahtarıyla tutulur. Skorlar kaydedilmez. `window.claude` satırları yalnızca Claude üzerindeki canlı sürüm içindir, başka yerde etkisizdir.
+Oyuncu adları, ayarlar ve görülen kartlar `localStorage` içinde `dilimin-ucunda.v1` anahtarıyla tutulur. Yarım kalan oyun `dilimin-ucunda.v1.oyun` anahtarında durur: uygulama kapanırsa 12 saat içinde kaldığı yerden devam eder. Arka plana geçince süre durur. `window.claude` satırları yalnızca Claude üzerindeki canlı sürüm içindir, başka yerde etkisizdir.
 
 ## Şarkı ekleme
 
@@ -89,6 +89,17 @@ Sanatçı: Şarkı bir, Şarkı iki, Şarkı üç
 
 Şarkı sözleri ve kayıtları telifli olduğu için projede yer almaz. Eklemeden önce hak sahiplerinden ya da lisanslı bir servisten izin almak gerekir. 10 saniyelik ritim bu oyun için kodla üretildi.
 
-## Telefon uygulaması
+## iPhone (TestFlight)
 
-`.github/workflows/android.yml` her değişiklikte Android deneme uygulamasını (APK) üretir: GitHub'da **Actions > Android > son çalışma > Artifacts**. Mağaza metinleri ve imzalama adımları `magaza/MAGAZA.md` dosyasında. Uygulama kimliği `com.diliminucunda.oyun`; mağazaya ilk yüklemeden sonra değiştirilemez.
+Oyun Capacitor ile iOS uygulamasına sarılı (`ios/`, paket kimliği `com.mfurkaneraslan.diliminucunda`). Yapı Sendele ile aynı. Mac gerekmez: derleme GitHub Actions'ın macOS makinesinde yapılır.
+
+- Çalıştırma: GitHub > Actions > **iOS TestFlight** > Run workflow.
+- Gereken repo secret'ları (Settings > Secrets and variables > Actions): `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 dosyasının tüm metni). `APPLE_TEAM_ID` isteğe bağlı. Anahtarın rolü **Admin** olmalı.
+- Secret'lar yoksa iş yine derler ama yüklemez.
+- İlk yüklemeden önce App Store Connect'te bu paket kimliğiyle uygulama kaydı açılmalı.
+- Oyunu değiştirince yalnızca kökteki `index.html` güncellenir; iOS kopyası derleme sırasında üretilir.
+- Yerelde `npx cap` için Node 24 gerekir.
+
+## Android
+
+`.github/workflows/android.yml` elle başlatılınca deneme APK'sı üretir. Capacitor 9'a geçişten sonra denenmedi. Mağaza metinleri ve imzalama adımları `magaza/MAGAZA.md` dosyasında.

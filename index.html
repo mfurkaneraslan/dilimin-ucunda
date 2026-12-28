@@ -6,9 +6,13 @@
 <meta name="theme-color" content="#e8263f">
 <title>Dilimin Ucunda</title>
 <meta name="claude:search" content="Tek telefonla, arkadaş grubunda oynanan Türkçe şarkı söyleme kart oyunu. Kartta bir şarkının adı ve sanatçısı çıkar; nakaratı ilk hatırlayan kendi renkli butonuna basar ve süre dolana kadar söyler. 90\'lar, 2000\'ler, karışık ve tek kelime desteleri, kart kapma ve 60 saniyelik hızlı tur modları var. Kırmızı zeminde plak ve büyük kartlar görünür. Nakarat tarzı parti oyunu.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Rubik;font-weight:500;font-display:swap;src:url(fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Rubik;font-weight:700;font-display:swap;src:url(fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(fonts/rubik-latin-ext-900-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Rubik;font-weight:900;font-display:swap;src:url(fonts/rubik-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--red:#e8263f;--deep:#a80f2a;--ink:#23070d;--sun:#ffd02e;--paper:#fff6ea;--mint:#8ff0cf;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--red)}
@@ -319,7 +323,10 @@ Mansur Ark: Erkek şarkıcı, 90'lar popu
 Doğuş: Erkek şarkıcı, 90'ların sonunda çıktı
 Soner Sarıkabadayı: Erkek şarkıcı ve besteci, başkalarına da çok şarkı yazdı
 Badem: Pop rock grubu
-Tuğba Ekinci: Kadın şarkıcı, eğlenceli 2000'ler popu`.split('\n').map(l=>l.split(/: (.+)/)));
+Tuğba Ekinci: Kadın şarkıcı, eğlenceli 2000'ler popu
+Demet Sağıroğlu: Kadın şarkıcı, 90'lar popu
+Asya: Kadın şarkıcı, 90'lar popu
+Atiye: Kadın şarkıcı, dans pop`.split('\n').map(l=>l.split(/: (.+)/)));
 function hint(){
  const [t,a]=S.word.split('|'),all=[...DECK[90],...DECK[2000]].map(x=>x.split('|'));
  if(!a){const w=t.toLocaleLowerCase('tr'),m=all.filter(x=>x[0].toLocaleLowerCase('tr').split(/[^\p{L}]+/u).some(k=>k===w||(w.length>3&&k.startsWith(w)))).slice(0,2);return m.length?'Adında geçen: '+m.map(x=>`${x[0]} (${x[1]})`).join(', '):''}
@@ -330,14 +337,17 @@ const KEY='dilimin-ucunda.v1',app=document.getElementById('app'),dlg=document.ge
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return{}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({names:S.names,mode:S.mode,deck:S.deck,goal:S.goal,sec:S.sec,sur:S.sur,mute:S.mute,seen:S.seen}))}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const vib=x=>{try{navigator.vibrate?.(x)}catch{}};
+/* iPhone'da navigator.vibrate yok, uygulamada Capacitor Haptics kullanılır */
+const vib=x=>{try{const h=window.Capacitor?.isNativePlatform?.()&&window.Capacitor.Plugins?.Haptics;if(h)h.vibrate({duration:Array.isArray(x)?300:x}).catch(()=>{});else navigator.vibrate?.(x)}catch{}};
+/* iPhone sessizdeyken de ritim duyulsun, oyunun kendi ses düğmesi var */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
 let S,tm=null,busy=0,lastTick=-1;
 
 /* Ses */
 let AC;
 function note(f,at=0,len=.15,type='triangle',v=.2){
  if(S.mute)return;
- try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
   const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+len)}catch{}}
 const snd={tap:()=>note(620,0,.07),tick:()=>note(880,0,.06,'square',.05),go:()=>note(1046,0,.3),
@@ -349,7 +359,7 @@ let BG;
 function hush(){if(BG){try{BG.gain.value=0;BG.disconnect()}catch{}BG=null}}
 function beat(len){
  hush();if(S.mute||len<.3)return;
- try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
   const out=BG=AC.createGain();out.gain.value=.8;out.connect(AC.destination);
   const t0=AC.currentTime+.35,st=60/112/2,nb=AC.createBuffer(1,AC.sampleRate*.12|0,AC.sampleRate),d=nb.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;
@@ -421,7 +431,18 @@ function tick(f){lastTick=-1;f();if(S.scr==='count'||S.scr==='sing'||S.scr==='fa
 function clock(tot,done){const ms=S.end-Date.now();if(ms<=0)return done();const l=Math.ceil(ms/1000),k=document.getElementById('ck');
  document.getElementById('arc').style.width=ms/tot/10+'%';
  if(l!==lastTick){lastTick=l;k.textContent=l;if(l<=3)snd.tick()}}
-function go(s){S.scr=s;render()}
+function go(s){S.scr=s;render();keep()}
+
+/* Yarım kalan oyun: uygulama kapanırsa kaldığı yerden devam eder */
+const PLAY=['count','buzz','sing','judge','cal','res','pass','fast','fres'];
+const paused=()=>dlg.classList.contains('on');
+function keep(){try{if(PLAY.includes(S.scr))localStorage.setItem(KEY+'.oyun',JSON.stringify({...S,left:paused()?S.left:S.end-Date.now(),at:Date.now()}));else localStorage.removeItem(KEY+'.oyun')}catch{}}
+function kept(){try{const g=JSON.parse(localStorage.getItem(KEY+'.oyun'));if(g&&PLAY.includes(g.scr)&&Date.now()-g.at<432e5)return{...g,end:Date.now()+Math.max(0,g.left)}}catch{}return null}
+let away=false;
+document.addEventListener('visibilitychange',()=>{
+ if(!S)return;
+ if(document.hidden){if(PLAY.includes(S.scr)&&!paused()){away=true;S.left=S.end-Date.now();clearInterval(tm);hush()}keep()}
+ else if(away){away=false;S.end=Date.now()+S.left;render()}});
 
 /* Akış */
 function deal(){S.round++;S.out=[];draw();S.end=Date.now()+3000;go('count')}
@@ -453,7 +474,7 @@ app.addEventListener('input',e=>{if(e.target.dataset.i){S.names[+e.target.datase
 
 function start(d){
  const c=load();
- S=d?.S?.names?d.S:{scr:'home',names:['',''],mode:'kap',deck:'mix',goal:7,sec:10,sur:true,mute:false,seen:[],score:[],got:[],out:[],round:0,who:0,word:'',kind:'',msg:'',end:0,...c};
+ S=d?.S?.names?d.S:{scr:'home',names:['',''],mode:'kap',deck:'mix',goal:7,sec:10,sur:true,mute:false,seen:[],score:[],got:[],out:[],round:0,who:0,word:'',kind:'',msg:'',end:0,...c,...kept()};
  render();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
