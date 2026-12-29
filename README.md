@@ -18,8 +18,7 @@ GitHub Pages ya da başka bir statik sunucuda olduğu gibi yayınlanabilir.
 2. Nakaratı bilen kendi renkli butonuna basar ve söylemeye başlar.
 3. Süre (5, 10 veya 15 sn) dolunca grup "Sayılır" ya da "Sayılmaz" der.
 4. Takılan ya da sayılmayan oyuncu o kartta bir daha basamaz, diğerleri devam eder.
-5. Kart kazanılınca 10 saniye boyunca nakarat hep beraber söylenir.
-6. Hedef kart sayısına (5, 7, 10, 15) ilk ulaşan kazanır.
+5. Hedef kart sayısına (5, 7, 10, 15) ilk ulaşan kazanır.
 
 Sürpriz kartlar (kapatılabilir, ilk kartta çıkmaz):
 
@@ -52,7 +51,7 @@ Saf HTML, CSS ve JavaScript. Kütüphane yok. Betik `index.html` dosyasının so
 
 ### Ekran akışı (`S.scr`)
 
-- Kart kapma: `home → buzz → sing → judge → cal → res`, hedefe ulaşılınca `end`
+- Kart kapma: `home → buzz → sing → judge → res`, hedefe ulaşılınca `end`
 - Hızlı tur: `home → pass → fast → fres`, son oyuncudan sonra `end`
 
 ### Kayıt

@@ -189,7 +189,7 @@ const names=()=>S.names.map((n,i)=>n.trim()||`Oyuncu ${i+1}`);
 
 /* Çizim */
 const I={q:'<svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5.4 2.9c-1.2.8-1.9 1.4-1.9 2.8M12 18.6v.1"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',off:'<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg>',x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
-const RULES=()=>`<h2>Nasıl oynanır?</h2><ol>${S.mode==='kap'?`<li>Telefonu ortaya koyun. Kartta bir şarkının adı çıkar, karşıda oturan da okuyabilir.</li><li>Nakaratı hatırlıyorsan kendi rengine bas ve hemen söyle.</li><li>${S.sec} saniye takılmadan söylersen kart senin. Takılırsan o kartta hakkın biter, diğerleri devam eder.</li><li>Doğru söyleyip söylemediğine grup karar verir. Emin değilseniz “Sözlerine bak” ile kontrol edin.</li><li>Kart alınınca 10 saniye boyunca nakaratı hep beraber söylersiniz.</li><li>Altın kart 2 kart sayılır. Kapkaç kartını alan, liderden bir kart da çalar.</li>`:'<li>Sırası gelen telefonu eline alır, 60 saniyesi başlar.</li><li>Karttaki şarkının nakaratını söyle, “Söyledim”e bas. Hatırlamazsan pas geç.</li><li>Doğru söyleyip söylemediğine grup karar verir. En çok söyleyen kazanır.</li>'}<li>“Kelime” destesinde şarkı adı yerine bir kelime çıkar, içinde o kelime geçen bir şarkı söylersin.</li></ol><button class="big" data-a="shut">Anladım</button>`;
+const RULES=()=>`<h2>Nasıl oynanır?</h2><ol>${S.mode==='kap'?`<li>Telefonu ortaya koyun. Kartta bir şarkının adı çıkar, karşıda oturan da okuyabilir.</li><li>Nakaratı hatırlıyorsan kendi rengine bas ve hemen söyle.</li><li>${S.sec} saniye takılmadan söylersen kart senin. Takılırsan o kartta hakkın biter, diğerleri devam eder.</li><li>Doğru söyleyip söylemediğine grup karar verir. Emin değilseniz “Sözlerine bak” ile kontrol edin.</li><li>Altın kart 2 kart sayılır. Kapkaç kartını alan, liderden bir kart da çalar.</li>`:'<li>Sırası gelen telefonu eline alır, 60 saniyesi başlar.</li><li>Karttaki şarkının nakaratını söyle, “Söyledim”e bas. Hatırlamazsan pas geç.</li><li>Doğru söyleyip söylemediğine grup karar verir. En çok söyleyen kazanır.</li>'}<li>“Kelime” destesinde şarkı adı yerine bir kelime çıkar, içinde o kelime geçen bir şarkı söylersin.</li></ol><button class="big" data-a="shut">Anladım</button>`;
 const OPTS=()=>`<h2>Oyun ayarları</h2><div class="opt"><div><span>Kaç kart alan kazanır?</span>${seg('goal',[[5,'5'],[7,'7'],[10,'10'],[15,'15']])}</div><div><span>Kaç saniye söylenecek?</span>${seg('sec',[[5,'5 sn'],[10,'10 sn'],[15,'15 sn']])}</div><div><span>Sürpriz kartlar</span>${seg('sur',[[true,'Açık'],[false,'Kapalı']])}</div></div><button class="big" data-a="shut">Tamam</button>`;
 const open=(f,t)=>{sheet.innerHTML=`<div class="panel">${f()}</div>`;sheet.setAttribute('aria-label',t);sheet.classList.add('on');sheet.querySelector('.big').focus({preventScroll:true})};
 const mute=()=>`<button class="ic" data-a="mute" aria-label="Sesi aç veya kapat">${S.mute?I.off:I.on}</button>`;
@@ -198,7 +198,7 @@ const disc=(inner,o={})=>`<div class="disc${o.still?' still':''}"><svg class="vi
 const VINYL='<svg class="vinyl" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#1f0438"/>'+[88,80,72,64,56].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="#54308a"/>`).join('')+'<circle cx="100" cy="100" r="36" fill="#fabd04"/><circle cx="100" cy="100" r="6" fill="#1f0438"/><path d="M100 100L58 14A96 96 0 0 1 92 4zM100 100L142 186A96 96 0 0 1 108 196z" fill="#fff" opacity=".14"/></svg>';
 /* Şarkıcının adı ekranda hiç yazmaz. Kart, karşıda oturan da okusun diye bir de ters basılır. */
 const yuz=ters=>{const [t,a,e]=S.word.split('|'),m=Math.max(...t.split(' ').map(x=>x.length)),z=Math.min(54,270/m/.66,t.length>22?28:t.length>13?33:54);
- return `<div class="yuz${ters?' ters" aria-hidden="true':''}"><div class="ust"><span>${e||'Kelime'}</span>${S.kind?`<strong>${S.kind==='gold'?'Altın: 2 kart sayılır':'Kapkaç: 1 kart da çal'}</strong>`:''}</div><b style="font-size:clamp(18px,min(${(z/3.9).toFixed(1)}vw,9cqh),${z.toFixed(0)}px)">${esc(t)}</b>${a?SATIR[S.word]?`<p class="satir">${SATIR[S.word].map(esc).join('<br>')}</p>`:'':'<p class="satir">Bu kelimenin geçtiği bir şarkı söyle</p>'}${['sing','fast','cal'].includes(S.scr)?`<div class="sure"><i class="arc" style="background:${COL[S.who]}"></i></div>`:''}</div>`};
+ return `<div class="yuz${ters?' ters" aria-hidden="true':''}"><div class="ust"><span>${e||'Kelime'}</span>${S.kind?`<strong>${S.kind==='gold'?'Altın: 2 kart sayılır':'Kapkaç: 1 kart da çal'}</strong>`:''}</div><b style="font-size:clamp(18px,min(${(z/3.9).toFixed(1)}vw,9cqh),${z.toFixed(0)}px)">${esc(t)}</b>${a?SATIR[S.word]?`<p class="satir">${SATIR[S.word].map(esc).join('<br>')}</p>`:'':'<p class="satir">Bu kelimenin geçtiği bir şarkı söyle</p>'}${['sing','fast'].includes(S.scr)?`<div class="sure"><i class="arc" style="background:${COL[S.who]}"></i></div>`:''}</div>`};
 const face=()=>`<div class="kart ${S.kind}${S.scr==='fast'?' tek':''}">${VINYL}${S.scr==='fast'?'':yuz(true)}${yuz(false)}</div>`;
 const bak=()=>{const [t,a]=S.word.split('|');if(!a)return'';const q=x=>encodeURIComponent(`${a} ${t}${x}`);
  return `<div class="bak"><a href="https://www.google.com/search?q=${q(' şarkı sözleri')}" target="_blank" rel="noopener" data-pencere>Sözlerine bak</a><a href="https://www.youtube.com/results?search_query=${q('')}" target="_blank" rel="noopener" data-pencere>Şarkıyı dinle</a></div>`};
@@ -221,7 +221,6 @@ function render(){
   <div class="buzz n${n.length}${n.length%2?' odd':''}">${n.map((x,i)=>`<button data-b="${i}" style="background:${COL[i]}" ${S.out.includes(i)?'disabled':''}><span>${esc(x)}</span><small>${S.score[i]} kart</small></button>`).join('')}</div><button class="link" data-a="skip">Kartı geç</button></div>`;
  if(p==='sing')h=`<div class="scr play">${bar('Söylüyor')}<div class="stage"><p class="say">${esc(n[S.who])}, söyle!</p>${face()}<div class="clock" id="ck"></div></div><button class="big dark" data-a="fail">Takıldı</button></div>`;
  if(p==='judge')h=`<div class="scr play">${bar('Karar grubun')}<div class="stage">${face()}${bak()}<p class="say">Süre doldu! Doğru söyledi mi?</p></div><div class="two"><button class="big dark" data-a="fail">Sayılmaz</button><button class="big" data-a="ok">Sayılır</button></div></div>`;
- if(p==='cal')h=`<div class="scr play">${bar('Nakarat zamanı')}<div class="stage"><p class="say"><span>${esc(S.msg)}<small>Şimdi nakaratı hep beraber söyleyin!</small></span></p>${face()}<div class="clock" id="ck"></div>${bak()}</div><button class="big" data-a="gec">Geç</button></div>`;
  if(p==='res')h=`<div class="scr play">${bar(`${S.goal} kart alan kazanır`)}<div class="stage"><p class="say"><span>${esc(S.msg)}${S.word.includes('|')?`<small>${esc(S.word.split('|')[0])}</small>`:''}</span></p>${bak()}<div class="panel" style="text-align:left">${table()}</div></div><button class="big" data-a="next">Sonraki kart</button></div>`;
  if(p==='pass')h=`<div class="scr play">${bar(`${S.who+1} / ${n.length}`)}<div class="stage">${disc(`<b style="font-size:44px">60</b><small>saniye</small>`,{still:1})}<p class="say"><span>Sıra ${esc(n[S.who])} oyuncusunda<small>Hazır olunca başlat, süre hemen işler.</small></span></p></div><button class="big" data-a="go60">Süreyi başlat</button></div>`;
  if(p==='fast')h=`<div class="scr play">${bar(esc(n[S.who]))}<div class="stage"><div class="clock" id="ck"></div>${face()}<p class="say">${S.score[S.who]} şarkı</p></div><div class="two"><button class="big dark" data-a="pas">Pas</button><button class="big" data-a="said">Söyledim</button></div></div>`;
@@ -230,17 +229,16 @@ function render(){
   h=`<div class="scr"><div class="top"><span></span>${mute()}</div><div class="stage win">${disc(`<b style="font-size:min(20vw,18cqh,84px)">${m}</b><small>${S.mode==='kap'?'kart':'şarkı'}</small>`)}<h1>${solo?'Tur bitti':w.length>1?'Berabere!':esc(w[0])+' kazandı!'}</h1>${w.length>1?`<p>${esc(w.join(', '))}</p>`:''}</div><section class="panel">${table()}</section><div class="two"><button class="big dark" data-a="home">Ana sayfa</button><button class="big" data-a="start">Tekrar oyna</button></div></div>`}
  app.innerHTML=h;
  if(p==='sing')tick(()=>clock(S.sec,()=>{vib(80);snd.go();busy=Date.now()+400;go('judge')}));
- if(p==='cal')tick(()=>clock(10,A.gec));
  if(p==='fast')tick(()=>clock(60,()=>{vib([80,50,80]);snd.no();busy=Date.now()+700;go('fres')}));
 }
-function tick(f){lastTick=-1;f();if(S.scr==='sing'||S.scr==='fast'||S.scr==='cal')tm=setInterval(f,80)}
+function tick(f){lastTick=-1;f();if(S.scr==='sing'||S.scr==='fast')tm=setInterval(f,80)}
 function clock(tot,done){const ms=S.end-Date.now();if(ms<=0)return done();const l=Math.ceil(ms/1000),k=document.getElementById('ck');
  document.querySelectorAll('.arc').forEach(x=>x.style.width=ms/tot/10+'%');
  if(l!==lastTick){lastTick=l;k.textContent=l;if(l<=3)snd.tick()}}
 function go(s){S.scr=s;render();keep()}
 
 /* Yarım kalan oyun: uygulama kapanırsa kaldığı yerden devam eder */
-const PLAY=['buzz','sing','judge','cal','res','pass','fast','fres'];
+const PLAY=['buzz','sing','judge','res','pass','fast','fres'];
 const paused=()=>dlg.classList.contains('on');
 function keep(){try{if(PLAY.includes(S.scr))localStorage.setItem(KEY+'.oyun',JSON.stringify({...S,left:paused()?S.left:S.end-Date.now(),at:Date.now()}));else localStorage.removeItem(KEY+'.oyun')}catch{}}
 function kept(){try{const g=JSON.parse(localStorage.getItem(KEY+'.oyun'));if(g&&PLAY.includes(g.scr)&&Date.now()-g.at<432e5)return{...g,end:Date.now()+Math.max(0,g.left)}}catch{}return null}
@@ -268,7 +266,7 @@ function ok(){
  const n=names(),w=S.who;let m=`${n[w]} kartı kaptı!`;S.score[w]+=S.kind==='gold'?2:1;
  if(S.kind==='gold')m=`${n[w]} altın kartı aldı: 2 kart!`;
  if(S.kind==='steal'){let v=-1;S.score.forEach((s,i)=>{if(i!==w&&s>0&&(v<0||s>S.score[v]))v=i});if(v>=0){S.score[v]--;S.score[w]++;m=`${n[w]} kartı aldı, ${n[v]} bir kart kaybetti!`}}
- S.msg=m;S.nx=S.score[w]>=S.goal?'end':'res';snd.ok();S.end=Date.now()+10000;go('cal')}
+ S.msg=m;busy=Date.now()+400;if(S.score[w]>=S.goal){snd.win();go('end')}else{snd.ok();go('res')}}
 const A={
  mute(b){S.mute=!S.mute;save();document.querySelectorAll('[data-a=mute]').forEach(x=>x.innerHTML=S.mute?I.off:I.on);snd.tap()},
  set(b){const v=b.dataset.v,k=b.dataset.k;S[k]=v==='true'?true:v==='false'?false:/^\d+$/.test(v)?+v:v;if(S.mode==='kap'&&S.names.length<2)S.names.push('');save();snd.tap();render();if(sheet.classList.contains('on'))open(OPTS,'Oyun ayarları')},
@@ -280,7 +278,7 @@ const A={
  go60(){draw();S.end=Date.now()+60000;snd.go();go('fast')},
  pas(){snd.tap();draw();go('fast')},said(){snd.ok();vib(20);S.score[S.who]++;S.got[S.who].push(S.word);draw();go('fast')},
  fnext(){if(++S.who<S.names.length)go('pass');else{S.who=0;snd.win();go('end')}},
- gec(){busy=Date.now()+350;if(S.nx==='end')snd.win();go(S.nx)},
+ 
  quit(){S.left=S.end-Date.now();clearInterval(tm);dlg.classList.add('on');dlg.querySelector('button').focus()},
  stay(){dlg.classList.remove('on');S.end=Date.now()+S.left;render()},
  home(){dlg.classList.remove('on');go('home');scrollTo(0,0)}};
